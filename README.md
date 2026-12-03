@@ -2,9 +2,9 @@
 
 Turn a public Substack article into a set of square, Instagram-ready carousel slides.
 
-![Cover, content slide and notes slide generated from a Substack article](docs/example.jpg)
+![Cover and two content slides generated from a sample article](docs/example.jpg)
 
-*Cover, a content slide and the notes slide generated from one of my (French) Substack articles.*
+*Cover and the first two content slides generated from a sample article. Cover photo: Bernard Spragg, public domain (CC0), via Wikimedia Commons.*
 
 ## Features
 
