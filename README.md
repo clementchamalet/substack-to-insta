@@ -1,6 +1,24 @@
 # substack-to-insta
 
-Generate square PNG slides from a public Substack article.
+Turn a public Substack article into a set of square, Instagram-ready carousel slides.
+
+![Cover, content slide and notes slide generated from a Substack article](docs/example.jpg)
+
+*Cover, a content slide and the notes slide generated from one of my (French) Substack articles.*
+
+## Features
+
+- **Cover slide** built from the article's header image, title, subtitle, author and date.
+- **Content slides** typeset in headless Chromium: headings, paragraphs, quotes, lists and figures,
+  with inline emphasis preserved.
+- **Smart pagination**: blocks are measured in the browser and paragraphs or lists that do not fit
+  are split across slides instead of being cut.
+- **Footnotes** kept as superscript references and collected on dedicated notes slides.
+- **Slide budget**: if the article needs more slides than allowed, the text size is reduced step by
+  step (down to 72 %) until it fits. The command exits with code 2 if it still does not.
+- Accepts article URLs, custom-domain publications and Substack Notes that link to an article.
+
+Slides are laid out at 1080 × 1080 and rendered at 2x, so the PNG files are 2160 × 2160.
 
 ## Requirements
 
@@ -21,4 +39,33 @@ npm install -g .
 substack-to-insta <article-url> [-o <directory>] [-m <max-slides>]
 ```
 
-Accepts article URLs and Substack links that resolve to an article. Slides are written to `./output/<article-slug>` by default. The slide limit defaults to 20, including the cover and footnotes.
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <dir>` | `./output/<article-slug>` | Output directory |
+| `-m, --max-slides <n>` | `20` | Maximum number of slides, cover and notes included |
+
+Example:
+
+```sh
+substack-to-insta https://example.substack.com/p/some-article -m 12
+```
+
+```
+output/some-article/
+├── 01-cover.png
+├── 02-slide.png
+├── …
+└── 12-notes.png
+```
+
+## How it works
+
+1. `fetch.js` resolves the URL and downloads the article through Substack's public API.
+2. `parse.js` turns the article HTML into typed blocks and footnotes.
+3. `measure.js` and `paginate.js` measure every block at the slide width and fill pages;
+   `split.js` splits blocks that overflow.
+4. `render.js` picks the largest text size that fits the slide budget and screenshots each slide.
+
+## Licence
+
+[MIT](LICENSE)
