@@ -9,12 +9,12 @@ import {
   CONTENT_MAX_HEIGHT,
   DEFAULT_PROFILE,
   makeProfile,
+  CONTENT_WIDTH,
 } from "./layout.js";
 import { renderBlock, renderFootnoteItem } from "./blocks.js";
 import { measureBlockHeights, measureFootnoteHeights } from "./measure.js";
 import { paginateFlow, paginateFootnotes } from "./paginate.js";
 import { splitTextBlockToFit } from "./split.js";
-import { CONTENT_WIDTH } from "./layout.js";
 
 function pad2(n) {
   return String(n).padStart(2, "0");
@@ -217,8 +217,7 @@ export async function renderSlides(article, parsed, outDir, opts = {}) {
     const { profile, contentPages, footnotePages, expandedFootnotes } = layout;
 
     const totalSlides = layout.total;
-    const handle = handleFromBase(article.publicationBase);
-    const footerLabel = `${handle}.substack.com`;
+    const footerLabel = new URL(article.publicationBase).host;
     const files = [];
 
     process.stderr.write("  rendering cover…\n");

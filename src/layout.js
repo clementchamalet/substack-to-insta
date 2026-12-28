@@ -209,9 +209,3 @@ export function baseCss(profile = DEFAULT_PROFILE) {
     .fn-item em { font-style: italic; }
   `;
 }
-
-export function docShell(bodyInner, extraCss = "", profile = DEFAULT_PROFILE) {
-  return `<!doctype html>
-<html><head><meta charset="utf-8"><style>${baseCss(profile)}${extraCss}</style></head>
-<body>${bodyInner}</body></html>`;
-}
